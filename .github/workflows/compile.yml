@@ -1,0 +1,32 @@
+name: Compile
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          platforms: |
+            - name: arduino:avr
+              version: 1.8.8
+          libraries: |
+            - name: Adafruit BME280 Library
+              version: 2.3.0
+            - name: Adafruit Unified Sensor
+              version: 1.2.0
+            - name: Adafruit BusIO
+              version: 1.17.4
+            - name: LiquidCrystal I2C
+              version: 1.1.2
+          sketch-paths: |
+            - WeatherStation
